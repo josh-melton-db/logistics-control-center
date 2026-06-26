@@ -1,0 +1,23 @@
+<!--
+  Logistics Control Center - Main HTML Entry Point
+  
+  Purpose: Root HTML file for the React single-page application.
+  - Vite injects the built JS/CSS bundles during build
+  - The #root div is where React renders the app
+  - Uses /src/main.tsx as the entry point in development
+  
+  Build: npm run build creates production-ready files in dist/
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/tab_logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Control Center</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

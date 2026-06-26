@@ -1,0 +1,58 @@
+# =============================================================================
+# Databricks App Configuration - Logistics Control Center
+# =============================================================================
+# This file defines how the Databricks App runs in the workspace.
+#
+# Architecture:
+#   - React frontend (Vite build → static files)
+#   - Python FastAPI backend (API, AI agents, database queries)
+#   - Gunicorn + Uvicorn (production ASGI server)
+#
+# Startup: start-app.sh installs deps, builds the frontend, and starts gunicorn
+# with a 180s timeout (Knowledge Assistant requests can exceed the default).
+#
+# SETUP: Set catalog and schema below (Step 2). All other values are
+#        auto-injected from the app resource in resources/app.yml via valueFrom.
+#        See SETUP.md for detailed instructions.
+# =============================================================================
+
+command: ["sh", "start-app.sh"]
+
+env:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Build Configuration (usually no changes needed)
+  # ─────────────────────────────────────────────────────────────────────────────
+  - name: NODE_ENV
+    value: production
+  - name: VITE_BACKEND_URL
+    value: /api
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # AI Model Configuration (OPTIONAL: Change to use a different model)
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Foundation Model for generating customer communications (reroute suggestions,
+  # customer update drafts, incident analysis). Change the value below to any
+  # Foundation Model API pay-per-token endpoint available in your workspace.
+  # To see available endpoints: Workspace UI → Serving → Foundation Model APIs
+  - name: DATABRICKS_MODEL_ENDPOINT
+    value: databricks-llama-4-maverick
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Unity Catalog Configuration (STEP 2: Update catalog and schema)
+  # ─────────────────────────────────────────────────────────────────────────────
+  - name: DATABRICKS_CATALOG
+    value: "<YOUR_CATALOG>"                    # ← Set your catalog name
+  - name: DATABRICKS_SCHEMA
+    value: "logistics_control_center"
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Resource-backed values (auto-injected from app resources — do NOT edit)
+  # ─────────────────────────────────────────────────────────────────────────────
+  - name: DATABRICKS_SQL_WAREHOUSE_ID
+    valueFrom: app-sql-warehouse               # Auto-injected from databricks.yml
+  - name: DATABRICKS_GENIE_SPACE_ID
+    valueFrom: app-genie-space                 # Auto-injected from databricks.yml
+  - name: DATABRICKS_KA_ENDPOINT
+    valueFrom: app-ka-endpoint                 # Auto-injected from databricks.yml
+  - name: DATABRICKS_SUPERVISOR_ENDPOINT
+    value: ""
